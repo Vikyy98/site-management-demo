@@ -1,1 +1,15 @@
-<app-new-ticket />
+<div>
+  <ul>
+    @for(ticket of tickets; track ticket.id){
+    <li>
+      <app-ticket
+        [ticket]="ticket"
+        (isTicketCompleted)="updateTicketStatus($event)"
+      />
+    </li>
+    } @empty {
+    <li>No tickets available</li>
+    }
+  </ul>
+</div>
+<app-new-ticket (ticketDetails)="getTicketDetails($event)" />

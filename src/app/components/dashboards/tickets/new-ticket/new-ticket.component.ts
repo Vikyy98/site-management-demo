@@ -1,7 +1,14 @@
-import { AfterViewInit, Component, ElementRef, viewChild } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  output,
+  viewChild,
+} from '@angular/core';
 import { ButtonComponent } from '../../../../shared/button/button.component';
 import { ControlComponent } from '../../../../shared/control/control.component';
 import { FormsModule } from '@angular/forms';
+import { Ticket } from '../../../../model/ticket.model';
 
 @Component({
   selector: 'app-new-ticket',
@@ -11,14 +18,16 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './new-ticket.component.css',
 })
 export class NewTicketComponent implements AfterViewInit {
+  ticketDetails = output<Ticket>();
   private form = viewChild<ElementRef<HTMLFormElement>>('form');
 
   onSubmit(title: string, textInput: string) {
-    console.log(
-      'Ticket submitted with title:',
-      title + ' and text:',
-      textInput
-    );
+    this.ticketDetails.emit({
+      id: Math.random().toString(), //
+      title: title,
+      request: textInput,
+      status: 'open', // Default status for a new ticket
+    });
 
     // Reset the form after submission
     this.form()?.nativeElement.reset();
